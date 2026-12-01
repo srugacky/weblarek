@@ -5,6 +5,7 @@ import { Buyer } from './components/Models/Buyer.ts';
 import { apiProducts } from './utils/data.ts';
 import { Api } from './components/base/Api.ts';
 import { ApiClient } from './components/services/ApiClient.ts';
+import { API_URL } from './utils/constants.ts';
 
 const catalog = new Catalog();
 const basket = new Basket();
@@ -73,16 +74,14 @@ console.log("Ошибки после неверного Email: ", buyer.checkDat
 buyer.setPhone('');
 console.log("Ошибки после неверного Email и Phone: ", buyer.checkDataBuyer());
 
-buyer.setPayment(null);
-console.log("Ошибки после неверного Email, Phone, Payment: ", buyer.checkDataBuyer());
-
-
 buyer.clearDataBuyer();
 console.log("Данные покупателя после удаления данных: ", buyer.getDataBuyer());
+console.log("Ошибки после удаления данных: ", buyer.checkDataBuyer());
+
 
 // РАБОТА С API
 
-const api = new Api();
+const api = new Api(API_URL);
 
 const apiClient = new ApiClient(api);
 

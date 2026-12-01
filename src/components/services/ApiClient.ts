@@ -1,20 +1,18 @@
 import { IApi } from "../../types";
-import { Api } from "../base/Api";
-import { ApiPostMethods } from "../../types";
 import { ApiProductsResponse, CreateOrderRequest, OrderConfirmation } from "../../types";
 
 export class ApiClient {
-  private api: Api;
+  private api: IApi;
 
-  constructor(api: Api) {
+  constructor(api: IApi) {
     this.api = api;
   }
 
-  async getProducts(): Promise<ApiProductsResponse> {
+  getProducts(): Promise<ApiProductsResponse> {
     return this.api.get('/product/');
   }
 
-  async createOrder(orderData: CreateOrderRequest): Promise<OrderConfirmation> {
+  createOrder(orderData: CreateOrderRequest): Promise<OrderConfirmation> {
     return this.api.post('/order/', orderData);
   }
 }

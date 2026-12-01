@@ -1,11 +1,10 @@
 type ApiPostMethods = 'POST' | 'PUT' | 'DELETE';
-import { API_URL } from "../../utils/constants";
 
 export class Api {
     readonly baseUrl: string;
     protected options: RequestInit;
 
-    constructor(baseUrl: string = API_URL, options: RequestInit = {}) {
+    constructor(baseUrl: string, options: RequestInit = {}) {
         this.baseUrl = baseUrl;
         this.options = {
             headers: {

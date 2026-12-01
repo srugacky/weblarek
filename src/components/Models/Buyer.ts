@@ -6,11 +6,6 @@ export class Buyer {
   private email: string = '';
   private phone: string = '';
 
-  private isValidateEmail(email: string): boolean {
-    const regex = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,4}$/;
-    return regex.test(email);
-  }
-
   setPayment(payment: TPayment): void {
     this.payment = payment;
   }
@@ -29,7 +24,7 @@ export class Buyer {
 
   getDataBuyer(): IBuyer {
     return {
-      payment: this.payment as TPayment,
+      payment: this.payment,
       address: this.address,
       email: this.email,
       phone: this.phone
@@ -54,9 +49,7 @@ export class Buyer {
     }
     if (!this.email) {
       errors.email = 'Необходимо указать Email';
-    } else if (!this.isValidateEmail(this.email)) {
-      errors.email = 'Введен некорректный Email';
-    }
+    } 
     if (!this.phone) {
       errors.phone = 'Необходимо указать номер телефона';
     }
