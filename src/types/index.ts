@@ -12,9 +12,12 @@ export interface ApiProductsResponse {
 }
 
 export interface CreateOrderRequest {
-  buyer: IBuyer;          
-  total: number;          
-  items: string[]; 
+  payment: TPayment | null;
+  email: string;
+  phone: string;
+  address: string;
+  total: number;
+  items: string[];
 }
 
 export interface OrderConfirmation {
