@@ -11,11 +11,7 @@ export interface ApiProductsResponse {
   total: number;
 }
 
-export interface CreateOrderRequest {
-  payment: TPayment | null;
-  email: string;
-  phone: string;
-  address: string;
+export interface CreateOrderRequest extends IBuyer {
   total: number;
   items: string[];
 }
